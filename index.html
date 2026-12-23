@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Friends Cup</title>
-<meta name="claude:search" content="Website for the Friends Cup, an SPM mini tournament in T20 cricket. Visitors check the match schedule by day, Group A and Group B points tables, the semi-final and final bracket, prizes and the Impact Player rule, message the organisers on WhatsApp and copy the tournament link. Dark floodlit stadium look with gold, red and blue, team logos and light confetti.">
+<meta name="claude:search" content="Website for the Friends Cup, an SPM mini tournament in T20 cricket. Visitors open each team's squad with player photos, check the match schedule by day, Group A and Group B points tables, the semi-final and final bracket, prizes and the Impact Player rule, message the organisers on WhatsApp and copy the tournament link. Dark floodlit stadium look with gold, red and blue, team logos and light confetti.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070a14">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap">
@@ -211,7 +211,25 @@ footer h2{font-size:clamp(34px,4vw,48px)}
 <div class="share"><input id="link" readonly aria-label="Tournament link"><button class="btn gold" id="copy" type="button">Copy link</button><a class="btn wa" id="sharewa" href="https://wa.me/">Share on WhatsApp</a></div><p id="said" role="status"></p>
 <div class="end"><strong>Friends Cup, SPM Mini Tournament</strong><a href="#schedule">Schedule</a><a href="#points">Points Table</a><a href="#knockouts">Knockouts</a><a href="#top">Back to top</a></div></div></footer>
 
+<style>
+.see{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border-radius:8px;background:#070a14e6;box-shadow:inset 0 0 0 2px var(--gold);color:var(--pale);font:700 16px/1 Barlow,sans-serif;text-decoration:none}
+.see:hover{background:var(--gold);color:#231500}
+#squad{width:min(980px,100% - 32px);max-width:none;max-height:min(90dvh,1100px);margin:auto;padding:0;border:0;border-radius:14px;background:var(--panel);color:#fff;box-shadow:0 0 0 2px var(--c),0 30px 80px #000;overflow:hidden}
+#squad[open]{display:flex;flex-direction:column;animation:rise .28s ease-out}#squad::backdrop{background:#03050be0}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.sqh{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--g);--s:72px}
+.sqh div{flex:1}.sqh h2{font-size:clamp(32px,5vw,46px)}.sqh p{margin-top:5px;font-size:16px;font-weight:600}
+.sqh button{flex:none;width:48px;height:48px;border:0;border-radius:8px;background:#070a14;color:#fff;cursor:pointer}.sqh button svg{width:22px;display:block;margin:auto;stroke:#fff;stroke-width:3;stroke-linecap:round}
+.sql{overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px 18px max(18px,env(safe-area-inset-bottom,0px));list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));column-gap:34px}
+.sql li{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.sql img{flex:none;width:72px;height:72px;border-radius:10px;object-fit:cover;background:var(--panel2)}
+.sql li div{flex:1}.sql b{display:block;font:700 23px/1.1 var(--cond);overflow-wrap:anywhere}.sql small{display:block;margin-top:4px;font-size:15px;line-height:1.3;color:var(--soft)}
+.sql strong{font:700 22px/1 var(--cond);color:var(--gold);text-align:right}.sql strong small{font:600 14px/1 Barlow,sans-serif;color:var(--pale)}
+@media(max-width:719px){#squad{width:100%;margin:auto 0 0;border-radius:16px 16px 0 0}.sqh{--s:60px}}
+</style>
+<dialog id="squad" aria-labelledby="sqn"></dialog>
 <script src="data.js"></script>
+<script src="squads.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), T=CUP.teams, M=CUP.matches, by=Object.fromEntries(M.map(m=>[m.id,m]));
@@ -237,25 +255,36 @@ const seed=s=>/^[AB]/.test(s)?(s[1]==='1'?'Top qualifier, Group ':'Second qualif
 /* ---- drawing ---- */
 const logo=(k,size)=>{const t=T[k],z=t.logo==='team-11'?2.3:1,n=z>1?640:320;return `<span class="logo ${t.logo}" style="--c:${t.color}"><img src="logos/${t.logo}-small.webp" srcset="logos/${t.logo}-small.webp ${n}w, logos/${t.logo}.jpg ${t.w}w" sizes="${size*z}px" alt="${esc(t.name)} logo"></span>`};
 const blank=s=>`<span class="logo tbd" aria-hidden="true">${/^[AB]/.test(s)?s:'?'}</span>`;
-const when=m=>m.time?`<time>${esc(m.time)}</time>`:'<span class="tba">Time: To be announced</span>';
+const when=m=>m.time?`<time>${esc(m.time)}</time>`:'<span class="tba">Time to be decided</span>';
 const side=(m,s)=>{const k=who(s);return `<div class="side">${k?logo(k,76):blank(s)}<div>${k?esc(T[k].name):'To be decided'}${k&&m.score?`<small>${esc(m.score[k]||'')}</small>`:k?'':`<small>${seed(s)}</small>`}</div></div>`};
 const result=m=>{const a=who(m.a),b=who(m.b),o=outcome(m,a,b); if(!o)return''; if(!o.win)return'Match tied';
   const W=o.win===a?o.x:o.y,L=o.win===a?o.y:o.x,n=W.r-L.r,k=10-W.w; let by=''; if(!n)by=' after a tie'; else if(m.battedFirst===o.win)by=` by ${n} run${n>1?'s':''}`; else if(m.battedFirst===o.lose)by=` by ${k} wicket${k>1?'s':''}`;
   return esc(T[o.win].name)+' won'+by};
 
-$('line').innerHTML=Object.keys(T).map((k,i)=>`<li style="--i:${i}">${logo(k,180)}<p>${esc(T[k].name)}</p></li>`).join('');
+$('line').innerHTML=Object.keys(T).map((k,i)=>`<li style="--i:${i}">${logo(k,180)}<p>${esc(T[k].name)}</p><a class="see" href="#squad-${k}" aria-label="View ${esc(T[k].name)} squad">View squad</a></li>`).join('');
 if(CUP.venue)$('venue').textContent=CUP.venue;
 if(CUP.monthYear)$('dates').textContent+=' '+CUP.monthYear;
 
-const about={'25th':'Group stage','26th':'Group stage and semi-finals','27th':'Final, T20 format'};
-$('days').innerHTML=[...new Set(M.map(m=>m.day))].map(d=>`<article class="day"><header><h3>${esc(d)}</h3><p>${about[d]||''}</p></header><div class="games">${M.filter(m=>m.day===d).map(m=>{const r=result(m);return `<div class="game"><div class="top">${when(m)}<span class="tag ${m.group||'K'}">${m.group?'Group '+m.group:esc(m.stage)}</span></div><div class="vs">${side(m,m.a)}<i>vs</i>${side(m,m.b)}</div>${r?`<p class="res">${r}</p>`:''}</div>`}).join('')}</div></article>`).join('');
+const about={'25th':'Group A matches','26th':'Group B matches','27th':'Semi-finals and final'};
+$('days').innerHTML=[...new Set(M.map(m=>m.day))].map(d=>`<article class="day"><header><h3>${esc(d)}</h3><p>${about[d]||''}</p></header><div class="games">${M.filter(m=>m.day===d).map(m=>{const r=result(m);return `<div class="game"><div class="top">${when(m)}<span class="tag ${m.group||'K'}">${m.group?'Group '+m.group:esc(m.stage)}</span></div><div class="vs">${side(m,m.a)}<i>vs</i>${side(m,m.b)}</div>${r||m.note?`<p class="res">${r||esc(m.note)}</p>`:''}</div>`}).join('')}</div></article>`).join('');
 
 $('tables').innerHTML=['A','B'].map(g=>{const started=ST[g].some(r=>r.p),end=done(g);return `<div class="grp" style="--g:${g==='A'?'#b3141f':'#155cc0'}"><h3 class="shine">Group ${g}</h3><div class="scroll"><table><thead><tr><th scope="col"><abbr title="Position">Pos</abbr></th><th scope="col">Team</th><th scope="col"><abbr title="Matches played">P</abbr></th><th scope="col"><abbr title="Wins">W</abbr></th><th scope="col"><abbr title="Losses">L</abbr></th><th scope="col"><abbr title="Points">Pts</abbr></th><th scope="col"><abbr title="Net run rate">NRR</abbr></th></tr></thead><tbody>${ST[g].map((r,i)=>{const v=x=>r.p?x:'–',top=i<2;
   const s=end?(top?['q','Qualified']:['','Did not qualify']):!started?['','Yet to play']:top?['in','In a qualifying place']:['','Outside top two'];
   return `<tr><td>${started?i+1:'–'}</td><td><div class="tm">${logo(r.k,52)}<div>${esc(T[r.k].name)}<small class="${s[0]}">${s[1]}</small></div></div></td><td>${v(r.p)}</td><td>${v(r.w)}</td><td>${v(r.l)}</td><td class="pts">${v(r.pts)}</td><td>${v((r.nrr>=0?'+':'−')+Math.abs(r.nrr).toFixed(2))}</td></tr>${i===1&&started?'<tr class="cut"><td colspan="7">Top two qualify for the semi-finals</td></tr>':''}`}).join('')}${started?'':'<tr class="cut"><td colspan="7">Top two qualify for the semi-finals</td></tr>'}</tbody></table></div></div>`}).join('');
 
-const ko=(m,c='')=>{const w=(outcome(m,who(m.a),who(m.b))||{}).win,r=result(m);return `<div class="ko ${c}"><h3>${esc(m.stage)}</h3><p class="when">${esc(m.day)}, ${m.time?esc(m.time):'time to be announced'}${c?'. T20 format':''}</p>${[m.a,m.b].map(s=>{const k=who(s);return `<div class="slot ${k&&k===w?'won':''}">${k?logo(k,72):blank(s)}<div>${k?esc(T[k].name):'To be decided'}<small>${k&&m.score?esc(m.score[k]||''):seed(s)}</small></div></div>`}).join('')}${r?`<p class="res">${r}</p>`:''}</div>`};
+const ko=(m,c='')=>{const w=(outcome(m,who(m.a),who(m.b))||{}).win,r=result(m);return `<div class="ko ${c}"><h3>${esc(m.stage)}</h3><p class="when">${esc(m.day)}, ${m.time?esc(m.time):'time to be decided'}${m.note?'. '+esc(m.note):''}</p>${[m.a,m.b].map(s=>{const k=who(s);return `<div class="slot ${k&&k===w?'won':''}">${k?logo(k,72):blank(s)}<div>${k?esc(T[k].name):'To be decided'}<small>${k&&m.score?esc(m.score[k]||''):seed(s)}</small></div></div>`}).join('')}${r?`<p class="res">${r}</p>`:''}</div>`};
 $('semis').innerHTML=ko(by.sf1)+ko(by.sf2); $('final').innerHTML=ko(by.final,'fin shine');
+
+/* ---- squads: each has its own #squad-... address, so the phone's Back button closes it ---- */
+const box=$('squad'),inr=n=>'₹'+n.toLocaleString('en-IN'); let came=false;
+const squad=k=>{const s=SQUADS[k],t=T[k]; box.style.setProperty('--c',t.color); box.style.setProperty('--g',t.group==='A'?'#b3141f':'#155cc0');
+  box.innerHTML=`<div class="sqh">${logo(k,72)}<div><h2 id="sqn">${esc(t.name)}</h2><p>Captain: ${esc(s.captain)}. ${s.players.length} players</p></div><button type="button" id="shut" aria-label="Close squad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><ul class="sql" tabindex="-1">${s.players.map((p,i)=>`<li><img src="players/${p[4]}.webp" width="72" height="72" loading="lazy" alt="${esc(p[0])}"><div><b>${esc(p[0])}</b><small>${esc(p[1])}, ${esc(p[2])}</small></div><strong>${inr(p[3])}${i?'':'<small>Retained</small>'}</strong></li>`).join('')}</ul>`;
+  $('shut').onclick=()=>box.close(); if(!box.open)box.showModal(); document.documentElement.style.overflow='hidden'};
+const route=()=>{const k=location.hash.startsWith('#squad-')&&location.hash.slice(7); if(k&&SQUADS[k])squad(k); else if(box.open)box.close()};
+document.querySelectorAll('.see').forEach(a=>a.addEventListener('click',()=>{came=true}));
+box.addEventListener('close',()=>{document.documentElement.style.overflow=''; if(location.hash.startsWith('#squad-')){if(came)history.back();else history.replaceState(null,'','#top')} came=false});
+box.addEventListener('click',e=>{if(e.target===box)box.close()});
+addEventListener('hashchange',route); route();
 
 /* ---- WhatsApp and sharing ---- */
 const url=CUP.link||location.href.split('#')[0];

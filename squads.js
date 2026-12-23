@@ -1,0 +1,86 @@
+/* Squads from the auction. Each player: name, role, place, price in rupees, photo file in players/. The first player in each squad was retained. */
+const SQUADS = {
+  msp: { captain: "Subbu", players: [
+    ["Charan A", "All-rounder", "SPM", 50000, "charan-a"],
+    ["RAVI REDDY", "All-rounder", "Gadduru", 18000, "ravi-reddy"],
+    ["Venky", "All-rounder", "SPM", 18000, "venky"],
+    ["Kiran kohli", "Batter", "SPM", 16000, "kiran-kohli"],
+    ["Naveen virat", "All-rounder", "SPM", 12000, "naveen-virat"],
+    ["Ramesh", "All-rounder", "SPM", 10000, "ramesh"],
+    ["R SUBRAMANYAM", "Batter", "Santhipuram", 7000, "r-subramanyam"],
+    ["Sampath Reddy", "Batter", "Gundisettypalli", 6000, "sampath-reddy"],
+    ["Mukesh", "All-rounder", "SPM", 6000, "mukesh"],
+    ["Ram Darling", "Batter", "Thummisi", 2000, "ram-darling"],
+    ["Venkatram Venkatram", "All-rounder", "SPM", 1000, "venkatram-venkatram"],
+    ["Mc Sudhakar", "Batter", "Santhampalli", 1000, "mc-sudhakar"]
+  ] },
+  smashers: { captain: "Appu", players: [
+    ["Appu", "All-rounder", "SPM", 50000, "appu"],
+    ["Dinakar Reddy", "All-rounder", "GSP", 34000, "dinakar-reddy"],
+    ["K.s.Ramu", "All-rounder", "Kuppam", 20000, "k-s-ramu"],
+    ["Vijayy", "All-rounder", "Santhipuram", 17000, "vijayy"],
+    ["M SUNILKUMAR", "All-rounder", "Santhipuram", 12000, "m-sunilkumar"],
+    ["Subramanyam.M", "All-rounder", "Nadimpalli", 10000, "subramanyam-m"],
+    ["Rajubhai", "All-rounder", "Santhipuram", 2000, "rajubhai"],
+    ["Venkat", "All-rounder", "SPM", 1000, "venkat"],
+    ["Prem", "Batter", "Santhipuram", 1000, "prem"],
+    ["R Kishore", "Batter", "Santhipuram", 1000, "r-kishore"],
+    ["Abhi Kotte", "Wicket-keeper", "Santhipuram", 1000, "abhi-kotte"]
+  ] },
+  kings: { captain: "Suresh", players: [
+    ["Suresh", "All-rounder", "BKPM", 50000, "suresh"],
+    ["S Pavan Kalyan", "All-rounder", "Dandikuppam", 22000, "s-pavan-kalyan"],
+    ["Anand Hi", "All-rounder", "SPM", 14000, "anand-hi"],
+    ["Left right Hemanth", "Batter", "Settiballa", 10000, "left-right-hemanth"],
+    ["Rohan", "Batter", "Santhipuram", 9000, "rohan"],
+    ["Aj Narendra", "All-rounder", "SPM", 7000, "aj-narendra"],
+    ["R Siva", "Batter", "Santhipuram", 7000, "r-siva"],
+    ["Kesava", "All-rounder", "Donkumakanapalli", 5000, "kesava"],
+    ["Hruthik C H", "All-rounder", "SPM", 5000, "hruthik-c-h"],
+    ["Babu", "All-rounder", "Venkatepalli", 3000, "babu"],
+    ["Surya", "All-rounder", "SPM", 2000, "surya"],
+    ["Karthik pedduru", "All-rounder", "Pedduru", 2000, "karthik-pedduru"]
+  ] },
+  spirit: { captain: "Mohan", players: [
+    ["Mohan", "All-rounder", "SPM", 50000, "mohan"],
+    ["SRIKANTH", "All-rounder", "SPM", 28000, "srikanth"],
+    ["M lakshmaiah", "Bowler", "Preethichamanuru", 20000, "m-lakshmaiah"],
+    ["DEEPAK", "All-rounder", "SPM", 10000, "deepak"],
+    ["Ramayya", "All-rounder", "Shanthipuram", 9000, "ramayya"],
+    ["M Gopi Gopi", "All-rounder", "Pakampalli", 8000, "m-gopi-gopi"],
+    ["Hari V", "All-rounder", "SPM", 7000, "hari-v"],
+    ["Pavan", "Batter", "Shanthipuram", 5000, "pavan"],
+    ["G Vinod Kumar", "Batter", "Santhipuram", 3000, "g-vinod-kumar"],
+    ["Venky J", "Batter", "Santhipuram", 2000, "venky-j"],
+    ["Vinay BM", "All-rounder", "Bommanapalli", 2000, "vinay-bm"],
+    ["Bhaskar", "All-rounder", "Santhipuram", 1000, "bhaskar"]
+  ] },
+  team11: { captain: "Hari", players: [
+    ["M HARISH", "Batter", "Santhipuram", 50000, "m-harish"],
+    ["Rajesh Razz", "All-rounder", "SPM", 18000, "rajesh-razz"],
+    ["Prakash Prakash", "Batter", "Boyanapalli", 14000, "prakash-prakash"],
+    ["Sedhu darling", "All-rounder", "7th mile", 10000, "sedhu-darling"],
+    ["Vijay", "All-rounder", "Karlagatta", 10000, "vijay"],
+    ["jaya prakash", "Batter", "Santhipuram", 8000, "jaya-prakash"],
+    ["s venugopal", "All-rounder", "Venu", 6000, "s-venugopal"],
+    ["Sanju", "Batter", "Santhipuram DCC", 6000, "sanju"],
+    ["R Abdulla", "Bowler", "Donkumakanapalli", 4000, "r-abdulla"],
+    ["Surendra Suri", "Batter", "Santhipuram", 4000, "surendra-suri"],
+    ["N naresh", "Batter", "Santhipuram", 3000, "n-naresh"],
+    ["Anil Kumar R", "Batter", "Santhipuram", 1000, "anil-kumar-r"]
+  ] },
+  mv: { captain: "Viswa", players: [
+    ["V Viswanathan", "All-rounder", "Morasanapalli", 50000, "v-viswanathan"],
+    ["Soma shekar", "All-rounder", "SPM", 32000, "soma-shekar"],
+    ["Satheesh sahoo", "Batter", "SPM", 24000, "satheesh-sahoo"],
+    ["Thilak", "All-rounder", "DCC", 12000, "thilak"],
+    ["Rajanikanth P", "Batter", "7th mile", 10000, "rajanikanth-p"],
+    ["MUNI MSD", "All-rounder", "Shanthipuram", 8000, "muni-msd"],
+    ["Javid R", "Wicket-keeper", "Thummsi", 4000, "javid-r"],
+    ["Roopkumar", "All-rounder", "Santhipuram", 2000, "roopkumar"],
+    ["A c Bhargav", "Batter", "Shanthipuram", 1000, "a-c-bhargav"],
+    ["T PURUSHOTHAM", "Bowler", "Morasanapalli", 1000, "t-purushotham"],
+    ["Mahesh", "Batter", "Santhipuram", 1000, "mahesh"],
+    ["MuraliM MURALI", "Wicket-keeper", "SPM", 1000, "muralim-murali"]
+  ] }
+};
