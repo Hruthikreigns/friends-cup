@@ -1,0 +1,38 @@
+/* FRIENDS CUP: everything you may need to edit is in this file.
+   Leave a value as "" and the site shows "To be announced".
+
+   TO ENTER A RESULT, fill in the match's "score" and "battedFirst":
+     score: { kings: "152/6 (20)", mv: "140/9 (20)" }, battedFirst: "kings"
+   Format is runs/wickets (overs). Use 10 wickets for all out.
+   For a tie settled by a super over, also add  winner: "kings"
+   Points, net run rate, positions, semi-finalists and finalists then fill in by themselves. */
+const CUP = {
+  venue: "",
+  monthYear: "",
+  link: "",
+  whatsapp: "916305666862",
+  pointsPerWin: 2,
+  overs: 20,
+
+  teams: {
+    kings:    { name: "Kings XI",    group: "A", logo: "kings-xi",    w: 1254, color: "#ef3b3b" },
+    mv:       { name: "MV Builders", group: "A", logo: "mv-builders", w: 1254, color: "#4a9bff" },
+    smashers: { name: "Smashers",    group: "A", logo: "smashers",    w: 600,  color: "#ffc02e" },
+    team11:   { name: "Team 11",     group: "B", logo: "team-11",     w: 1277, color: "#3fc3ff" },
+    msp:      { name: "MSP 11",      group: "B", logo: "msp-11",      w: 987,  color: "#3f78ff" },
+    spirit:   { name: "Spirit",      group: "B", logo: "spm-spirit",  w: 600,  color: "#d9b25c" }
+  },
+
+  matches: [
+    { id: "m1", day: "25th", time: "7:45 AM",  a: "kings",    b: "mv",       group: "A", score: null, battedFirst: "" },
+    { id: "m2", day: "25th", time: "9:00 AM",  a: "mv",       b: "smashers", group: "A", score: null, battedFirst: "" },
+    { id: "m3", day: "25th", time: "10:15 AM", a: "smashers", b: "kings",    group: "A", score: null, battedFirst: "" },
+    { id: "m4", day: "25th", time: "11:30 AM", a: "team11",   b: "msp",      group: "B", score: null, battedFirst: "" },
+    { id: "m5", day: "26th", time: "",         a: "spirit",   b: "team11",   group: "B", score: null, battedFirst: "" },
+    { id: "m6", day: "26th", time: "",         a: "msp",      b: "spirit",   group: "B", score: null, battedFirst: "" },
+    /* A1 = top of Group A, B2 = second in Group B, W:sf1 = winner of semi-final 1 */
+    { id: "sf1", day: "26th", time: "", a: "A1", b: "B2", stage: "Semi-final 1", score: null, battedFirst: "" },
+    { id: "sf2", day: "26th", time: "", a: "B1", b: "A2", stage: "Semi-final 2", score: null, battedFirst: "" },
+    { id: "final", day: "27th", time: "", a: "W:sf1", b: "W:sf2", stage: "Final", score: null, battedFirst: "" }
+  ]
+};

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Friends Cup</title>
+<meta name="claude:search" content="Website for the Friends Cup, an SPM mini tournament in T20 cricket. Visitors check the match schedule by day, Group A and Group B points tables, the semi-final and final bracket, prizes and the Impact Player rule, message the organisers on WhatsApp and copy the tournament link. Dark floodlit stadium look with gold, red and blue, team logos and light confetti.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070a14">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#070a14;--panel:#111828;--panel2:#182236;--line:#2b3751;--ink:#fff;--soft:#c3ccdf;--gold:#ffc83d;--pale:#ffe9a8;--A:#e02a35;--B:#1f74e8;--cond:"Barlow Condensed","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,table{margin:0}h1,h2,h3{font-family:var(--cond);line-height:1}
+h2{font-style:italic;font-weight:900;font-size:clamp(40px,6vw,68px)}
+a{color:inherit}:focus-visible{outline:3px solid var(--pale);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,100%);margin-inline:auto;padding-inline:max(16px,4vw)}
+section{padding-block:clamp(48px,7vw,100px)}
+.lead{color:var(--soft);margin-top:10px;max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;border:0;border-radius:8px;font:700 18px/1.1 Barlow,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}.gold{background:linear-gradient(#ffe08a,#f6b01c);color:#231500}.wa{background:#0f7a43;color:#fff}.ghost{background:#0b1020;color:#fff;box-shadow:inset 0 0 0 2px #6b7ba0}
+.btn svg,nav svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.logo{position:relative;display:block;flex:none;width:var(--s,48px);aspect-ratio:1;overflow:hidden;border-radius:14%;background:#000;box-shadow:0 0 0 2px var(--c)}
+.logo img{position:absolute;display:block;max-width:none;height:auto;width:100%;left:0;top:0}
+/* framing only: every logo file is the original picture */
+.logo.team-11 img{width:228%;left:-64%;top:-18.75%}
+.logo.msp-11{background:#fefefe}.logo.msp-11 img{width:96.8%;left:1.6%;-webkit-mask:radial-gradient(5.9% 5.7% at 86.3% 89.2%,#0000 97%,#000);mask:radial-gradient(5.9% 5.7% at 86.3% 89.2%,#0000 97%,#000)}
+.logo.spm-spirit{background:#050505}.logo.spm-spirit img{width:108%;left:-4%;top:1%;-webkit-mask:radial-gradient(3.4% 4% at 86.7% 87.4%,#0000 97%,#000);mask:radial-gradient(3.4% 4% at 86.7% 87.4%,#0000 97%,#000)}
+.logo.tbd{background:var(--panel2);display:grid;place-items:center;box-shadow:inset 0 0 0 2px #56658a;font:700 calc(var(--s,48px)*.4)/1 var(--cond);color:var(--pale)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;z-index:20;inset:0 0 auto;background:#070a14f2;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;height:66px}
+nav b{font:italic 900 28px/1 var(--cond);margin-right:auto}nav b a{text-decoration:none;display:flex;align-items:center;min-height:44px}
+nav .links{display:flex;gap:4px}
+nav .links a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:8px;text-decoration:none;font-weight:600;color:var(--soft);transition:background .25s,color .25s}
+nav .links a.on{background:var(--panel2);color:var(--gold)}
+nav .links a.chat{background:#0f7a43;color:#fff}
+@media(max-width:719px){
+ nav{inset:auto 0 0;border:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+ nav .wrap{padding-inline:6px;height:66px}nav b{display:none}
+ nav .links{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+ nav .links a{flex-direction:column;justify-content:center;gap:3px;min-height:56px;padding:0;font-size:13px;line-height:1.1;white-space:nowrap}
+ html{scroll-padding-top:0}footer{padding-bottom:100px!important}
+}
+</style>
+<nav aria-label="Main"><div class="wrap"><b><a href="#top">Friends Cup</a></b><div class="links">
+<a href="#schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>Schedule</a>
+<a href="#points"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M4 14.500h16M10 5v14"/></svg>Points Table</a>
+<a href="#knockouts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6h5M4 19h6v-8M15 11h5"/></svg>Knockouts</a>
+<a class="chat" data-wa href="https://wa.me/916305666862"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.500 19zM9 10h6M9 13.500h4"/></svg>WhatsApp</a>
+</div></div></nav>
+
+<style>
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(56px,11vh,130px) 0 clamp(28px,5vh,60px);min-height:min(100svh,1300px);display:grid;align-items:end;background:linear-gradient(#060918,#101c46 45%,#23407c 68%);text-align:center}
+.hero .ground{position:absolute;z-index:-3;inset:auto 0 0;width:100%;height:58%}
+.lamp{position:absolute;z-index:-2;top:clamp(8px,3vh,60px);width:clamp(120px,24vw,400px);overflow:visible}
+.lamp.l{left:-1vw}.lamp.r{right:-1vw;transform:scaleX(-1)}
+.beam{transform-origin:100px 60px;animation:sway 9s ease-in-out infinite alternate}.beam.two{animation-duration:13s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+#fx{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}
+.hero h1{font-style:italic;font-weight:900;font-size:clamp(84px,17vw,250px);line-height:.8;letter-spacing:-.015em;color:#ffd45c;filter:drop-shadow(0 4px 0 #6e1118) drop-shadow(0 10px 18px #000a)}
+.hero h1 span{display:block}
+.hero .sub{font:italic 800 clamp(25px,3.600vw,46px)/1.1 var(--cond);margin-top:clamp(22px,3vw,60px);text-shadow:0 2px 8px #000}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 22px;padding:0;list-style:none}
+.facts li{background:#070a14d9;border-radius:6px;padding:7px 14px;font-weight:600}
+.facts li:first-child{background:#b3141f}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.line{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.600vw,24px);max-width:1120px;margin:clamp(26px,5vh,60px) auto 0;padding:0;list-style:none}
+.line .logo{--s:100%;box-shadow:0 0 0 3px var(--c),0 14px 26px #000b}
+.line li{font:700 clamp(18px,1.700vw,24px)/1.1 var(--cond)}.line li p{margin-top:9px;text-shadow:0 1px 5px #000,0 0 2px #000}
+.line .logo::after,.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#fff0 40%,#fff5 50%,#fff0 60%);transform:translateX(-110%);animation:sweep 7s ease-in-out infinite;animation-delay:calc(var(--i,0)*.25s + 1s);pointer-events:none}
+@keyframes sweep{0%{transform:translateX(-110%)}18%,100%{transform:translateX(110%)}}
+@media(min-width:720px){.lamp{top:84px;width:clamp(110px,15vw,400px)}.hero{padding-top:110px}.hero h1{font-size:clamp(100px,min(16vw,34vh),420px)}.hero h1 span{display:inline}}
+@media(max-width:719px){.line{grid-template-columns:repeat(3,1fr);max-width:350px;gap:14px}}
+</style>
+<header class="hero" id="top">
+<svg class="ground" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<pattern id="cr" width="46" height="26" patternUnits="userSpaceOnUse"><g fill="#8fa4d6"><circle cx="5" cy="6" r="3.500"/><circle cx="28" cy="19" r="3.500"/></g><g fill="#e2515a"><circle cx="17" cy="7" r="3.500"/><circle cx="40" cy="20" r="3.500"/></g><g fill="#f4c95a"><circle cx="38" cy="6" r="3.500"/></g><g fill="#41548a"><circle cx="6" cy="19" r="3.500"/><circle cx="17" cy="20" r="3.500"/><circle cx="28" cy="6" r="3.500"/></g></pattern>
+<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2f8f45"/><stop offset="1" stop-color="#0a3520"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0a1130" stop-opacity=".88"/><stop offset="1" stop-color="#0a1130" stop-opacity=".3"/></linearGradient>
+<linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#070a14" stop-opacity="0"/><stop offset="1" stop-color="#070a14"/></linearGradient>
+</defs>
+<path d="M0 60Q800 190 1600 60V330H0z" fill="#16224c"/><path d="M0 84Q800 208 1600 84V180Q800 262 0 180z" fill="url(#cr)"/><path d="M0 196Q800 276 1600 196V290H0z" fill="url(#cr)"/><path d="M0 60Q800 190 1600 60V300H0z" fill="url(#sh)"/>
+<path d="M0 34Q800 166 1600 34V62Q800 192 0 62z" fill="#31477f"/><path d="M0 178Q800 260 1600 178V194Q800 274 0 194z" fill="#31477f"/>
+<path d="M0 278Q800 326 1600 278V560H0z" fill="url(#gr)"/>
+<g fill="#fff" opacity=".07"><path d="M800 290L-200 560H60zM800 290L320 560H560zM800 290L1040 560H1280zM800 290L1540 560H1800z"/></g>
+<path d="M0 262Q800 312 1600 262V286Q800 336 0 286z" fill="#c21a26"/><path d="M0 262Q800 312 1600 262V267Q800 317 0 267z" fill="#ffd45c"/>
+<path d="M752 330H848L960 560H640z" fill="#cfa968"/><path d="M800 330H848L960 560H800z" fill="#b98f52"/><path d="M742 352H858" stroke="#fff" stroke-width="3"/>
+<g fill="#ffe08a"><rect x="784" y="308" width="6" height="42" rx="2"/><rect x="797" y="308" width="6" height="42" rx="2"/><rect x="810" y="308" width="6" height="42" rx="2"/><rect x="783" y="304" width="34" height="4" rx="2"/></g>
+<rect y="380" width="1600" height="180" fill="url(#fd)"/>
+</svg>
+<svg class="lamp l" viewBox="0 0 200 420" aria-hidden="true"><defs>
+<linearGradient id="bm" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#e8f2ff" stop-opacity=".34"/><stop offset="1" stop-color="#cfe2ff" stop-opacity="0"/></linearGradient>
+<radialGradient id="gl"><stop stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#bcd6ff" stop-opacity=".28"/><stop offset="1" stop-color="#bcd6ff" stop-opacity="0"/></radialGradient>
+<g id="tower"><path d="M88 100L80 560M112 100L120 560M86 160L116 220 84 290 118 370 82 450" stroke="#4a5c8e" stroke-width="5" fill="none"/><circle cx="100" cy="60" r="150" fill="url(#gl)"/><rect x="32" y="14" width="136" height="92" rx="6" fill="#273660"/><g fill="#fff"><circle cx="50" cy="32" r="10"/><circle cx="75" cy="32" r="10"/><circle cx="100" cy="32" r="10"/><circle cx="125" cy="32" r="10"/><circle cx="150" cy="32" r="10"/><circle cx="50" cy="60" r="10"/><circle cx="75" cy="60" r="10"/><circle cx="100" cy="60" r="10"/><circle cx="125" cy="60" r="10"/><circle cx="150" cy="60" r="10"/><circle cx="50" cy="88" r="10"/><circle cx="75" cy="88" r="10"/><circle cx="100" cy="88" r="10"/><circle cx="125" cy="88" r="10"/><circle cx="150" cy="88" r="10"/></g></g></defs>
+<path class="beam" d="M50 60L330 660H700L160 40z" fill="url(#bm)"/><path class="beam two" d="M60 80L60 700H330L150 60z" fill="url(#bm)"/><use href="#tower"/></svg>
+<svg class="lamp r" viewBox="0 0 200 420" aria-hidden="true"><path class="beam two" d="M50 60L330 660H700L160 40z" fill="url(#bm)"/><path class="beam" d="M60 80L60 700H330L150 60z" fill="url(#bm)"/><use href="#tower"/></svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="wrap">
+<h1><span>Friends</span> <span>Cup</span></h1>
+<p class="sub">SPM Mini Tournament</p>
+<ul class="facts"><li>T20 format</li><li id="dates">25th, 26th and 27th</li><li id="venue">Venue to be announced</li></ul>
+<div class="cta"><a class="btn gold" href="#schedule">View Schedule</a></div>
+<ul class="line" id="line" aria-label="Teams"></ul>
+</div>
+</header>
+
+<style>
+#schedule{background:linear-gradient(#070a14,#0b1122)}
+.day{display:grid;grid-template-columns:200px 1fr;gap:16px 40px;margin-top:40px;padding-top:26px;border-top:3px solid var(--gold)}
+.day h3{font-style:italic;font-weight:900;font-size:76px;color:var(--gold)}.day header p{font-size:18px;color:var(--soft);margin-top:4px}
+.games{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr))}
+.game{position:relative;overflow:hidden;background:var(--panel);border-radius:10px;padding:14px 16px 18px}
+.game .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+time,.tba{font:700 27px/1.1 var(--cond)}.tba{font-size:21px;color:var(--pale)}
+.tag{flex:none;border-radius:5px;padding:4px 11px;font-weight:700;font-size:15px;white-space:nowrap}.tag.A{background:#b3141f}.tag.B{background:#155cc0}.tag.K{background:var(--gold);color:#231500}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.side{display:flex;align-items:center;gap:12px;font:700 23px/1.05 var(--cond);--s:60px}
+.side:last-child{flex-direction:row-reverse;text-align:right}
+.side small{display:block;text-wrap:balance;font:500 15px/1.25 Barlow,sans-serif;color:var(--soft);margin-top:3px}
+.vs i{font:italic 900 20px/1 var(--cond);color:var(--soft)}.res{margin-top:12px;color:var(--pale);font-weight:600}
+@media(max-width:800px){.day{grid-template-columns:1fr}.day header{display:flex;align-items:baseline;gap:14px}.day h3{font-size:56px}}
+@media(max-width:479px){.side,.side:last-child{flex-direction:column;text-align:center;gap:8px;--s:76px}.vs{align-items:start}.vs i{margin-top:30px}}
+</style>
+<section id="schedule"><div class="wrap"><h2>Schedule</h2><div id="days"></div></div></section>
+
+<style>
+#points{background:linear-gradient(90deg,#3a0a12,#0c1022 50%,#08285c)}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:26px;margin-top:30px}
+.grp{position:relative;border-radius:12px;background:var(--panel);overflow:hidden}
+.grp::before{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 2px var(--g),inset 0 0 34px var(--g);opacity:.45;animation:glow 4s ease-in-out infinite alternate;pointer-events:none}
+@keyframes glow{to{opacity:.95}}
+.grp h3{position:relative;overflow:hidden;font-style:italic;font-weight:900;font-size:38px;padding:14px 18px 16px;background:var(--g)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:14px;font-weight:600;color:var(--soft);padding:12px 4px 8px;text-align:center}
+td{padding:12px 4px;text-align:center;font:700 22px/1 var(--cond);border-top:1px solid var(--line)}
+th:nth-child(2),td:nth-child(2){text-align:left}th:first-child,td:first-child{padding-left:12px}th:last-child,td:last-child{padding-right:14px}
+abbr{text-decoration:none}
+.tm{display:flex;align-items:center;gap:11px;--s:52px;font-size:23px;line-height:1.05}
+.tm small{display:block;margin-top:4px;font:600 14px/1.2 Barlow,sans-serif;color:var(--soft)}.tm small.q{color:#7ce6a4}.tm small.in{color:var(--pale)}
+th:nth-child(n+3),td:nth-child(n+3){min-width:26px}
+td.pts{color:var(--gold);font-size:26px}
+tr.cut td{padding:7px 12px;border:0;background:var(--gold);color:#231500;font:700 15px/1.2 Barlow,sans-serif;text-align:center}
+.key{margin-top:18px;color:var(--soft);font-size:15px}
+@media(max-width:479px){.tm{--s:42px;gap:8px;font-size:20px}td{font-size:20px}td,th{padding-inline:2px}th{font-size:13px}.tm small{font-size:13px}}
+</style>
+<section id="points"><div class="wrap"><h2>Points Table</h2><p class="lead">The top two teams from each group qualify for the semi-finals.</p><div class="tables" id="tables"></div>
+<p class="key">P: matches played. W: wins. L: losses. Pts: points. NRR: net run rate. A dash means no result has been entered yet.</p></div></section>
+
+<style>
+#knockouts{background:#0b1122}
+.br{display:grid;grid-template-columns:1fr 70px 1fr;margin-top:34px;align-items:center}
+.semis{display:grid;gap:26px}
+.ko{position:relative;background:var(--panel);border-radius:10px;padding:16px 18px;--s:54px}
+.ko h3{font-style:italic;font-weight:800;font-size:28px;color:var(--gold)}.ko .when{color:var(--soft);font-size:16px;margin:3px 0 12px}
+.ko .slot{display:flex;align-items:center;gap:13px;padding:10px 0;border-top:1px solid var(--line);font:700 24px/1.05 var(--cond)}
+.slot small{display:block;margin-top:3px;font:500 15px/1.25 Barlow,sans-serif;color:var(--soft)}.slot.won{color:var(--gold)}
+.join{align-self:stretch;margin-block:25%;margin-block:clamp(90px,9vw,110px);border:3px solid var(--gold);border-left:0;position:relative;width:35px}
+.join::after{content:"";position:absolute;left:100%;top:50%;width:35px;border-top:3px solid var(--gold);transform:translateY(-1.500px)}
+.ko.fin{background:linear-gradient(150deg,#8d111b,#3c0910);--s:72px;padding:24px;overflow:hidden}
+.ko.fin h3{font-weight:900;font-size:54px;color:#ffd45c}.ko.fin .slot{border-color:#fff3;font-size:30px;padding:14px 0}.ko.fin small,.ko.fin .when{color:#ffe3e0}
+@media(max-width:719px){.br{grid-template-columns:1fr}.semis{gap:14px}.join{width:0;height:34px;margin:0 auto;border:0;border-left:3px solid var(--gold)}.join::after{display:none}}
+</style>
+<section id="knockouts"><div class="wrap"><h2>Knockouts</h2><div class="br"><div class="semis" id="semis"></div><div class="join" aria-hidden="true"></div><div id="final"></div></div></div></section>
+
+<style>
+#prizes{background:linear-gradient(120deg,#ffd75e,#f2a516);color:#231500}
+.prz{display:grid;grid-template-columns:minmax(180px,.7fr) 2fr;gap:clamp(20px,5vw,80px);align-items:center}
+.prz>svg{width:100%;max-width:330px;max-height:420px;justify-self:center}
+.money{display:grid;grid-template-columns:1.250fr 1fr;gap:20px 40px;margin-top:26px}
+.money>div{border-top:4px solid #231500;padding-top:12px}.money h3{font-weight:700;font-size:26px}
+.money p{font:italic 900 clamp(64px,10vw,140px)/.95 var(--cond)}.money div+div p{font-size:clamp(52px,7vw,98px)}
+.spon{margin-top:26px;background:#231500;color:#ffe9a8;border-radius:8px;padding:14px 18px;font-size:18px}.spon strong{color:#fff}
+@media(max-width:719px){.prz{grid-template-columns:1fr}.prz>svg{height:210px;order:-1}.money{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;padding:0}.two>div{padding:clamp(40px,6vw,84px) max(16px,4vw)}
+.two>div:first-child{background:#0b2f6d;padding-left:max(16px,4vw,calc((100vw - 1240px)/2 + 4vw))}.two>div+div{background:#0a4a2c}
+.two p{font-size:19px;margin:14px 0 22px;max-width:46ch}.two .rule{display:flex;gap:18px;align-items:center;margin:0}
+.two svg.ip{width:96px;flex:none}
+@media(max-width:719px){.two{grid-template-columns:1fr}}
+</style>
+<section id="prizes"><div class="wrap prz">
+<svg viewBox="0 0 240 300" role="img" aria-label="Cricket trophy"><defs><linearGradient id="cu"><stop stop-color="#fff6cf"/><stop offset=".45" stop-color="#e9a013"/><stop offset="1" stop-color="#8a4a05"/></linearGradient></defs>
+<ellipse cx="120" cy="286" rx="92" ry="10" fill="#a56505" opacity=".5"/><path d="M58 56H24C18 112 44 146 88 152M182 56h34c6 56-20 90-64 96" fill="none" stroke="#7a3f04" stroke-width="13"/><path d="M58 56H26C20 108 46 142 88 148" fill="none" stroke="#fff0b5" stroke-width="5"/>
+<path d="M50 34H190C190 122 170 172 132 186V222H108V186C70 172 50 122 50 34z" fill="url(#cu)" stroke="#5e3003" stroke-width="4"/><ellipse cx="120" cy="34" rx="70" ry="11" fill="#7a3f04"/><ellipse cx="120" cy="34" rx="70" ry="11" fill="none" stroke="#fff0b5" stroke-width="4"/>
+<circle cx="120" cy="98" r="34" fill="#b3141f"/><path d="M120 64a34 34 0 0 1 0 68 48 48 0 0 0 0-68z" fill="#7a0b14"/><path d="M104 69q15 29 0 58M112 65q16 33 0 66" fill="none" stroke="#fff" stroke-width="2.500" stroke-dasharray="4 3"/>
+<path d="M84 222H156L166 244H74z" fill="url(#cu)" stroke="#5e3003" stroke-width="4"/><rect x="58" y="244" width="124" height="40" rx="4" fill="#4a0a10"/><rect x="84" y="254" width="72" height="20" rx="2" fill="#ffd45c"/></svg>
+<div><h2>Prizes</h2><div class="money"><div><h3>First prize</h3><p><span style="margin-right:.09em">₹</span>17,000</p></div><div><h3>Second prize</h3><p><span style="margin-right:.09em">₹</span>7,000</p></div></div>
+<p class="spon">Runner-up prize money sponsored by <strong>Hemanth BK</strong> and <strong>Dinakar Reddy</strong></p></div>
+</div></section>
+<section class="two"><div id="rules"><h2>Rules</h2><div class="rule"><svg class="ip" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="#ffc83d"/><path d="M28 60V30M28 30l-10 11M28 30l10 11" fill="none" stroke="#231500" stroke-width="7"/><path d="M68 36v30M68 66l-10-11M68 66l10-11" fill="none" stroke="#b3141f" stroke-width="7"/></svg><p>The <strong>Impact Player</strong> rule is available in this tournament.</p></div></div>
+<div id="contact"><h2>Questions?</h2><p>Message the organisers on WhatsApp at <strong style="white-space:nowrap">+91 63056 66862</strong>.</p><a class="btn gold" data-wa href="https://wa.me/916305666862">Chat on WhatsApp</a></div></section>
+
+<style>
+footer{padding:clamp(40px,6vw,76px) 0;background:#05070e}
+footer h2{font-size:clamp(34px,4vw,48px)}
+.share{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin:20px 0 34px}
+.share input{height:52px;width:100%;border:2px solid #6b7ba0;border-radius:8px;background:#0b1020;color:#fff;padding:0 14px;font:500 16px Barlow,sans-serif;text-overflow:ellipsis}
+#said{min-height:1.500em;margin-top:-24px;color:#7ce6a4}
+.end{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;border-top:1px solid var(--line);padding-top:18px;color:var(--soft)}.end strong{color:#fff;margin-right:auto}.end a{min-height:44px;display:flex;align-items:center}
+@media(max-width:719px){.share{grid-template-columns:1fr 1fr}.share input{grid-column:1/-1}.share .btn{padding-inline:10px;font-size:17px}.end strong{width:100%}}
+</style>
+<footer><div class="wrap"><h2>Share the tournament</h2>
+<div class="share"><input id="link" readonly aria-label="Tournament link"><button class="btn gold" id="copy" type="button">Copy link</button><a class="btn wa" id="sharewa" href="https://wa.me/">Share on WhatsApp</a></div><p id="said" role="status"></p>
+<div class="end"><strong>Friends Cup, SPM Mini Tournament</strong><a href="#schedule">Schedule</a><a href="#points">Points Table</a><a href="#knockouts">Knockouts</a><a href="#top">Back to top</a></div></div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), T=CUP.teams, M=CUP.matches, by=Object.fromEntries(M.map(m=>[m.id,m]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---- results, standings and qualification ---- */
+const parse=s=>{const m=/^\s*(\d+)\s*\/\s*(\d+)\s*\(\s*(\d+)(?:\.(\d))?\s*\)/.exec(s||'');return m&&{r:+m[1],w:+m[2],balls:+m[3]*6+ +(m[4]||0)}};
+const outcome=(m,a,b)=>{ if(!m.score||!T[a]||!T[b])return null;
+  const x=parse(m.score[a]),y=parse(m.score[b]); if(!x||!y)return null;
+  const win=x.r===y.r?(m.winner||null):x.r>y.r?a:b; return {x,y,win,lose:win&&(win===a?b:a)} };
+const done=g=>M.filter(m=>m.group===g).every(m=>outcome(m,m.a,m.b));
+const table=g=>{const full=CUP.overs*6, rows=Object.keys(T).filter(k=>T[k].group===g).map(k=>({k,p:0,w:0,l:0,pts:0,rf:0,bf:0,ra:0,ba:0})), R=Object.fromEntries(rows.map(r=>[r.k,r]));
+  for(const m of M.filter(m=>m.group===g)){const o=outcome(m,m.a,m.b); if(!o)continue;
+    for(const [me,i,j] of [[R[m.a],o.x,o.y],[R[m.b],o.y,o.x]]){me.p++;me.rf+=i.r;me.bf+=i.w>=10?full:i.balls;me.ra+=j.r;me.ba+=j.w>=10?full:j.balls}
+    if(o.win){R[o.win].w++;R[o.win].pts+=CUP.pointsPerWin;R[o.lose].l++}else{R[m.a].pts+=CUP.pointsPerWin/2;R[m.b].pts+=CUP.pointsPerWin/2}}
+  for(const r of rows)r.nrr=r.p&&r.bf&&r.ba?r.rf/r.bf*6-r.ra/r.ba*6:0;
+  return rows.sort((a,b)=>b.pts-a.pts||b.nrr-a.nrr)};
+const ST={A:table('A'),B:table('B')};
+const who=s=>{ if(T[s])return s; if(/^[AB][12]$/.test(s))return done(s[0])?ST[s[0]][s[1]-1].k:null;
+  const m=by[s.slice(2)],a=who(m.a),b=who(m.b),o=outcome(m,a,b); return o&&o.win };
+const seed=s=>/^[AB]/.test(s)?(s[1]==='1'?'Top qualifier, Group ':'Second qualifier, Group ')+s[0]:'Winner of semi-final '+s.slice(-1);
+
+/* ---- drawing ---- */
+const logo=(k,size)=>{const t=T[k],z=t.logo==='team-11'?2.3:1,n=z>1?640:320;return `<span class="logo ${t.logo}" style="--c:${t.color}"><img src="logos/${t.logo}-small.webp" srcset="logos/${t.logo}-small.webp ${n}w, logos/${t.logo}.jpg ${t.w}w" sizes="${size*z}px" alt="${esc(t.name)} logo"></span>`};
+const blank=s=>`<span class="logo tbd" aria-hidden="true">${/^[AB]/.test(s)?s:'?'}</span>`;
+const when=m=>m.time?`<time>${esc(m.time)}</time>`:'<span class="tba">Time: To be announced</span>';
+const side=(m,s)=>{const k=who(s);return `<div class="side">${k?logo(k,76):blank(s)}<div>${k?esc(T[k].name):'To be decided'}${k&&m.score?`<small>${esc(m.score[k]||'')}</small>`:k?'':`<small>${seed(s)}</small>`}</div></div>`};
+const result=m=>{const a=who(m.a),b=who(m.b),o=outcome(m,a,b); if(!o)return''; if(!o.win)return'Match tied';
+  const W=o.win===a?o.x:o.y,L=o.win===a?o.y:o.x,n=W.r-L.r,k=10-W.w; let by=''; if(!n)by=' after a tie'; else if(m.battedFirst===o.win)by=` by ${n} run${n>1?'s':''}`; else if(m.battedFirst===o.lose)by=` by ${k} wicket${k>1?'s':''}`;
+  return esc(T[o.win].name)+' won'+by};
+
+$('line').innerHTML=Object.keys(T).map((k,i)=>`<li style="--i:${i}">${logo(k,180)}<p>${esc(T[k].name)}</p></li>`).join('');
+if(CUP.venue)$('venue').textContent=CUP.venue;
+if(CUP.monthYear)$('dates').textContent+=' '+CUP.monthYear;
+
+const about={'25th':'Group stage','26th':'Group stage and semi-finals','27th':'Final, T20 format'};
+$('days').innerHTML=[...new Set(M.map(m=>m.day))].map(d=>`<article class="day"><header><h3>${esc(d)}</h3><p>${about[d]||''}</p></header><div class="games">${M.filter(m=>m.day===d).map(m=>{const r=result(m);return `<div class="game"><div class="top">${when(m)}<span class="tag ${m.group||'K'}">${m.group?'Group '+m.group:esc(m.stage)}</span></div><div class="vs">${side(m,m.a)}<i>vs</i>${side(m,m.b)}</div>${r?`<p class="res">${r}</p>`:''}</div>`}).join('')}</div></article>`).join('');
+
+$('tables').innerHTML=['A','B'].map(g=>{const started=ST[g].some(r=>r.p),end=done(g);return `<div class="grp" style="--g:${g==='A'?'#b3141f':'#155cc0'}"><h3 class="shine">Group ${g}</h3><div class="scroll"><table><thead><tr><th scope="col"><abbr title="Position">Pos</abbr></th><th scope="col">Team</th><th scope="col"><abbr title="Matches played">P</abbr></th><th scope="col"><abbr title="Wins">W</abbr></th><th scope="col"><abbr title="Losses">L</abbr></th><th scope="col"><abbr title="Points">Pts</abbr></th><th scope="col"><abbr title="Net run rate">NRR</abbr></th></tr></thead><tbody>${ST[g].map((r,i)=>{const v=x=>r.p?x:'–',top=i<2;
+  const s=end?(top?['q','Qualified']:['','Did not qualify']):!started?['','Yet to play']:top?['in','In a qualifying place']:['','Outside top two'];
+  return `<tr><td>${started?i+1:'–'}</td><td><div class="tm">${logo(r.k,52)}<div>${esc(T[r.k].name)}<small class="${s[0]}">${s[1]}</small></div></div></td><td>${v(r.p)}</td><td>${v(r.w)}</td><td>${v(r.l)}</td><td class="pts">${v(r.pts)}</td><td>${v((r.nrr>=0?'+':'−')+Math.abs(r.nrr).toFixed(2))}</td></tr>${i===1&&started?'<tr class="cut"><td colspan="7">Top two qualify for the semi-finals</td></tr>':''}`}).join('')}${started?'':'<tr class="cut"><td colspan="7">Top two qualify for the semi-finals</td></tr>'}</tbody></table></div></div>`}).join('');
+
+const ko=(m,c='')=>{const w=(outcome(m,who(m.a),who(m.b))||{}).win,r=result(m);return `<div class="ko ${c}"><h3>${esc(m.stage)}</h3><p class="when">${esc(m.day)}, ${m.time?esc(m.time):'time to be announced'}${c?'. T20 format':''}</p>${[m.a,m.b].map(s=>{const k=who(s);return `<div class="slot ${k&&k===w?'won':''}">${k?logo(k,72):blank(s)}<div>${k?esc(T[k].name):'To be decided'}<small>${k&&m.score?esc(m.score[k]||''):seed(s)}</small></div></div>`}).join('')}${r?`<p class="res">${r}</p>`:''}</div>`};
+$('semis').innerHTML=ko(by.sf1)+ko(by.sf2); $('final').innerHTML=ko(by.final,'fin shine');
+
+/* ---- WhatsApp and sharing ---- */
+const url=CUP.link||location.href.split('#')[0];
+document.querySelectorAll('[data-wa]').forEach(a=>a.href=`https://wa.me/${CUP.whatsapp}?text=${encodeURIComponent('Hi, I have a question about the Friends Cup.')}`);
+$('sharewa').href='https://wa.me/?text='+encodeURIComponent('Friends Cup, SPM Mini Tournament. Schedule and points table: '+url);
+$('link').value=url;
+$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(url)}catch{$('link').focus();$('link').setSelectionRange(0,url.length);try{ok=document.execCommand('copy')}catch{ok=false}}$('said').textContent=ok?'Link copied':'Press and hold the link to copy it'};
+
+/* ---- current section in the nav ---- */
+const tabs=[...document.querySelectorAll('.links a[href^="#"]')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{const t=tabs.find(a=>a.hash==='#'+e.target.id);t.classList.toggle('on',e.isIntersecting);e.isIntersecting?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -54%'});
+tabs.forEach(a=>spy.observe($(a.hash.slice(1))));
+
+/* ---- confetti: stops when the hero is off screen or motion is reduced ---- */
+const cv=$('fx'),cx=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+let W=0,H=0,bits=[],raf=0,last=0,seen=true;
+const cols=['#ffd45c','#ef3b3b','#3fa2ff','#ffffff','#ffd45c'],rnd=(a,b)=>a+Math.random()*(b-a);
+const size=()=>{const d=Math.min(devicePixelRatio||1,2),b=cv.getBoundingClientRect();W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  bits=Array.from({length:W<720?34:80},(_,i)=>({x:rnd(0,W),y:rnd(0,H),s:rnd(4,9)*(W>2200?1.7:1),v:rnd(18,46),a:rnd(0,6),q:rnd(-2,2),f:rnd(0,6),c:cols[i%5],dot:i%4===0}));paint(0)};
+const paint=dt=>{cx.clearRect(0,0,W,H);for(const p of bits){p.y+=p.v*dt;p.f+=dt*2;p.a+=p.q*dt;p.x+=Math.sin(p.f)*14*dt;if(p.y>H+10){p.y=-10;p.x=rnd(0,W)}
+  cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.globalAlpha=p.dot?.55:.9;if(p.dot){cx.beginPath();cx.arc(0,0,p.s*.35,0,7);cx.fill()}else cx.fillRect(-p.s/2,-p.s*.3*Math.cos(p.f),p.s,p.s*.6*Math.cos(p.f));cx.restore()}};
+const tick=t=>{const dt=Math.min((t-last)/1000,.05);last=t;paint(dt);raf=requestAnimationFrame(tick)};
+const run=()=>{cancelAnimationFrame(raf);if(seen&&!document.hidden&&!calm.matches){last=performance.now();raf=requestAnimationFrame(tick)}};
+const ro=new ResizeObserver(size);ro.observe(cv);
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()});io.observe(cv);
+document.addEventListener('visibilitychange',run);calm.addEventListener('change',run);
+}
+</script>
+</body>
+</html>
