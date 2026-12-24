@@ -26,11 +26,11 @@ const CUP = {
   /* what they sponsor, amount in rupees (0 = not shown), then [name, photo file in sponsors/] for each person */
   sponsors: [
     { what: "T-shirts",        amount: 7000, people: [["Abhishek", "abhishek"]] },
-    { what: "T-shirts",        amount: 2000, people: [["Somashekar", "somashekar"]] },
-    { what: "Chicken",         amount: 7000, people: [["Sanju", "sanju"]] },
     { what: "Trophies",        amount: 4500, people: [["Anil Kumar", "anil-kumar"]] },
-    { what: "Runner-up prize", amount: 5000, people: [["Hemanth", "hemanth"], ["Dinakar", "dinakar"]] },
     { what: "Sunday food",     amount: 0,    people: [["Babu", "babu"]] },
+    { what: "T-shirts",        amount: 2000, people: [["Somashekar", "somashekar"]] },
+    { what: "Runner-up prize", amount: 5000, people: [["Hemanth", "hemanth"], ["Dinakar", "dinakar"]] },
+    { what: "Chicken",         amount: 7000, people: [["Sanju", "sanju"]] },
     { what: "Balls",           amount: 2000, people: [["Kiran", "kiran"]] },
     { what: "Water supply",    amount: 0,    people: [["Rajesh Razz", "rajesh-razz"]] }
   ],
