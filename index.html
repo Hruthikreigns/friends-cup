@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Friends Cup</title>
-<meta name="claude:search" content="Website for the Friends Cup, an SPM mini tournament in cricket: 12-over group matches, 10-over semi-finals and a T20 final. Visitors open each team's squad with player photos, check the match schedule by day, Group A and Group B points tables, the semi-final and final bracket, prizes and the Impact Player rule, message the organisers on WhatsApp and copy the tournament link. Dark floodlit stadium look with gold, red and blue, team logos and light confetti.">
+<meta name="claude:search" content="Website for the Friends Cup, an SPM mini tournament in cricket: 12-over group matches, 10-over semi-finals and a T20 final. Visitors open each team's squad with player photos, see the sponsors, check the match schedule by day, Group A and Group B points tables, the semi-final and final bracket, prizes and the Impact Player rule, message the organisers on WhatsApp and copy the tournament link. Dark floodlit stadium look with gold, red and blue, team logos and light confetti.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070a14">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap">
@@ -78,6 +78,24 @@ nav .links a.chat{background:#0f7a43;color:#fff}
 @keyframes sweep{0%{transform:translateX(-110%)}18%,100%{transform:translateX(110%)}}
 @media(min-width:720px){.lamp{top:84px;width:clamp(110px,15vw,400px)}.hero{padding-top:110px}.hero h1{font-size:clamp(100px,min(16vw,34vh),420px)}.hero h1 span{display:inline}}
 @media(max-width:719px){.line{grid-template-columns:repeat(3,1fr);max-width:350px;gap:14px}}
+.hero h3{font-size:26px;font-weight:700;margin:clamp(14px,2.400vh,30px) 0 10px;text-shadow:0 2px 6px #000}
+.line{margin-top:0}
+.spo{display:flex;flex-wrap:wrap;justify-content:center;max-width:1120px;margin:0 auto;padding:12px 6px;border-radius:12px;background:#070a14c7;list-style:none}.spo li{width:11.100%;padding-inline:3px}
+.spo a{display:block;text-decoration:none;font:700 19px/1.1 var(--cond);text-shadow:0 1px 4px #000,0 0 2px #000}
+.face{display:block;width:var(--f,72px);height:var(--f,72px);margin:0 auto 6px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--gold),0 6px 14px #0009}
+@media(min-width:720px){.hero{padding:86px 0 26px}.hero h1{font-size:clamp(90px,min(14vw,19vh),360px)}.hero .sub{margin-top:clamp(14px,2vw,50px)}.meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;margin-top:14px}.facts{margin:0}.line li p{margin-top:6px}.line .see{margin-top:6px}.line .logo{width:min(100%,11.500vh);margin-inline:auto}.spo small{display:block;margin-top:3px;font:500 14px/1.2 Barlow,sans-serif}.spo{--f:clamp(52px,min(8.500vh,8vw),130px)}}
+@media(max-width:719px){
+ .hero{padding:16px 0 84px;min-height:0}.hero h1{font-size:min(20.500vw,92px)}.hero h1 span{display:inline}.lamp{width:84px;opacity:.5}
+ .hero .sub{font-size:23px;margin-top:11px}
+ .facts{gap:2px 14px;margin:5px 0 9px;text-shadow:0 1px 4px #000}.facts li,.facts li:first-child{background:none;padding:0;font-size:15px}
+ .cta .btn{min-height:44px;padding-block:4px}
+ .hero h3{font-size:21px;margin:9px 0 6px}
+ .line{grid-template-columns:1fr 1fr;gap:7px;max-width:440px}
+ .line li{position:relative;display:grid;grid-template-columns:46px 1fr;column-gap:10px;align-items:center;text-align:left;padding:5px 7px;border-radius:10px;background:#070a14e6;box-shadow:inset 0 0 0 1px #56658a}
+ .line .logo{grid-row:1/3;box-shadow:0 0 0 2px var(--c)}.line li p{margin:0;align-self:end;font-size:19px}
+ .line .see{all:unset;align-self:start;font:700 15px/1.3 Barlow,sans-serif;color:var(--gold);cursor:pointer}.line .see::after{content:"";position:absolute;inset:0;border-radius:10px}.line .see:focus-visible::after{outline:3px solid var(--pale)}
+ .spo{--f:44px;row-gap:7px;max-width:440px;padding:9px 0}.spo li{width:20%;padding:0}.spo a{font-size:15px;white-space:nowrap}.spo small{display:none}.face{margin-bottom:5px;box-shadow:0 0 0 2px var(--gold)}
+}
 </style>
 <header class="hero" id="top">
 <svg class="ground" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -106,11 +124,26 @@ nav .links a.chat{background:#0f7a43;color:#fff}
 <div class="wrap">
 <h1><span>Friends</span> <span>Cup</span></h1>
 <p class="sub">SPM Mini Tournament</p>
-<ul class="facts"><li>12-over matches, T20 final</li><li id="dates">25th, 26th and 27th</li><li id="venue">Venue to be announced</li></ul>
-<div class="cta"><a class="btn gold" href="#schedule">View Schedule</a></div>
-<ul class="line" id="line" aria-label="Teams"></ul>
+<div class="meta"><ul class="facts"><li>12-over matches, T20 final</li><li id="dates">25th, 26th and 27th</li><li id="venue">Venue to be announced</li></ul>
+<div class="cta"><a class="btn gold" href="#schedule">View Schedule</a></div></div>
+<h3>Squads</h3>
+<ul class="line" id="line"></ul>
+<h3>Sponsors</h3>
+<ul class="spo" id="spo"></ul>
 </div>
 </header>
+
+<style>
+#sponsors{background:linear-gradient(160deg,#2b1c05,#0d0a08 70%)}
+#sponsors h2{color:var(--gold)}
+.sps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0 0;padding:0;list-style:none}
+.sps li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 12px;border-radius:12px;background:#1a1409;box-shadow:inset 0 0 0 1px #8a6a24;--f:104px}
+.sps div{display:flex;justify-content:center;gap:12px}.sps .face{margin:0 0 14px}
+.sps span{order:-1;margin-bottom:14px;font-weight:600;color:var(--pale)}
+.sps b{font:700 27px/1.1 var(--cond)}.sps strong{margin-top:10px;padding:5px 14px;border-radius:6px;background:linear-gradient(#ffe08a,#f6b01c);color:#231500;font:700 23px/1.1 var(--cond)}
+@media(max-width:900px){.sps{grid-template-columns:1fr 1fr;gap:10px}.sps li{padding:16px 8px;--f:80px}.sps .face{margin-bottom:12px}.sps li.duo{--f:66px}.sps li.duo div{gap:8px}}
+</style>
+<section id="sponsors"><div class="wrap"><h2>Sponsors</h2><p class="lead">Thank you for supporting the Friends Cup.</p><ul class="sps" id="sps"></ul></div></section>
 
 <style>
 #schedule{background:linear-gradient(#070a14,#0b1122)}
@@ -265,6 +298,9 @@ const result=m=>{const a=who(m.a),b=who(m.b),o=outcome(m,a,b); if(!o)return''; i
   return esc(T[o.win].name)+' won'+by};
 
 $('line').innerHTML=Object.keys(T).map((k,i)=>`<li style="--i:${i}">${logo(k,180)}<p>${esc(T[k].name)}</p><a class="see" href="#squad-${k}" aria-label="View ${esc(T[k].name)} squad">View squad</a></li>`).join('');
+const face=(p,alt='')=>`<img class="face" src="sponsors/${p[1]}.webp" width="104" height="104" alt="${esc(alt)}">`;
+$('spo').innerHTML=CUP.sponsors.flatMap(s=>s.people.map(p=>`<li><a href="#sponsors">${face(p)}${esc(p[0])}<small>${esc(s.what)}</small></a></li>`)).join('');
+$('sps').innerHTML=CUP.sponsors.map(s=>`<li class="${s.people.length>1?'duo':''}"><div>${s.people.map(p=>face(p,p[0])).join('')}</div><span>${esc(s.what)}</span><b>${s.people.map(p=>esc(p[0])).join(' and ')}</b>${s.amount?`<strong>₹${s.amount.toLocaleString('en-IN')}</strong>`:''}</li>`).join('');
 if(CUP.venue)$('venue').textContent=CUP.venue;
 if(CUP.monthYear)$('dates').textContent+=' '+CUP.monthYear;
 
