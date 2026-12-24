@@ -2,7 +2,7 @@
    Leave a value as "" and the site shows "To be announced".
 
    TO ENTER A RESULT, fill in the match's "score" and "battedFirst":
-     score: { kings: "152/6 (20)", mv: "140/9 (20)" }, battedFirst: "kings"
+     score: { kings: "102/6 (12)", mv: "90/9 (12)" }, battedFirst: "kings"
    Format is runs/wickets (overs). Use 10 wickets for all out.
    For a tie settled by a super over, also add  winner: "kings"
    Points, net run rate, positions, semi-finalists and finalists then fill in by themselves. */
@@ -12,7 +12,7 @@ const CUP = {
   link: "",
   whatsapp: "916305666862",
   pointsPerWin: 2,
-  overs: 20,
+  overs: 12, /* overs per side in group matches; semi-finals and the final have their own below */
 
   teams: {
     kings:    { name: "Kings XI",    group: "A", logo: "kings-xi",    w: 1254, color: "#ef3b3b" },
@@ -32,8 +32,8 @@ const CUP = {
     { id: "m5", day: "26th", time: "9:00 AM",  a: "spirit",   b: "team11",   group: "B", score: null, battedFirst: "" },
     { id: "m6", day: "26th", time: "10:15 AM", a: "msp",      b: "spirit",   group: "B", score: null, battedFirst: "" },
     /* A1 = top of Group A, B2 = second in Group B, W:sf1 = winner of semi-final 1 */
-    { id: "sf1", day: "27th", time: "", a: "A1", b: "B2", stage: "Semi-final 1", score: null, battedFirst: "" },
-    { id: "sf2", day: "27th", time: "", a: "B1", b: "A2", stage: "Semi-final 2", score: null, battedFirst: "" },
-    { id: "final", day: "27th", time: "", a: "W:sf1", b: "W:sf2", stage: "Final", note: "Overs to be decided", score: null, battedFirst: "" }
+    { id: "sf1", day: "27th", time: "", a: "A1", b: "B2", stage: "Semi-final 1", overs: 10, score: null, battedFirst: "" },
+    { id: "sf2", day: "27th", time: "", a: "B1", b: "A2", stage: "Semi-final 2", overs: 10, score: null, battedFirst: "" },
+    { id: "final", day: "27th", time: "", a: "W:sf1", b: "W:sf2", stage: "Final", overs: 20, score: null, battedFirst: "" }
   ]
 };

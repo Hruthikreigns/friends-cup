@@ -1,4 +1,4 @@
-/* Squads from the auction. Each player: name, role, place, price in rupees, photo file in players/. The first player in each squad was retained. */
+/* Squads from the auction. Each player: name, role, place, price in rupees, photo file in players/, and optionally a mobile number (only for players who agree to show it publicly). The first player in each squad was retained. */
 const SQUADS = {
   msp: { captain: "Subbu", players: [
     ["Charan A", "All-rounder", "SPM", 50000, "charan-a"],
@@ -36,7 +36,7 @@ const SQUADS = {
     ["Aj Narendra", "All-rounder", "SPM", 7000, "aj-narendra"],
     ["R Siva", "Batter", "Santhipuram", 7000, "r-siva"],
     ["Kesava", "All-rounder", "Donkumakanapalli", 5000, "kesava"],
-    ["Hruthik C H", "All-rounder", "SPM", 5000, "hruthik-c-h"],
+    ["Hruthik C H", "All-rounder", "SPM", 5000, "hruthik-c-h", "6305666862"],
     ["Babu", "All-rounder", "Venkatepalli", 3000, "babu"],
     ["Surya", "All-rounder", "SPM", 2000, "surya"],
     ["Karthik pedduru", "All-rounder", "Pedduru", 2000, "karthik-pedduru"]
